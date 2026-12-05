@@ -1,4 +1,4 @@
-Night Market POS v5 — recreated offline edition
+Night Market POS v6.0 — offline edition
 ================================================
 
 This ZIP recreates the documented features of night-market-offline-v5.zip.
@@ -6,7 +6,8 @@ The original source archive was not available. This is a new implementation,
 not a byte-for-byte recovery. No existing sales data is included.
 
 FEATURES
-English UI; 8 products; USD $4 each / any mixed group of 3 for $10.
+English UI; 8 products; editable USD singles and bundle prices.
+Starting prices remain $4 each / any mixed group of 3 for $10.
 Cash / Venmo / Zelle / Other; device-local automatic saves; staff names.
 Edit any active sale; void any active sale; product/payment summaries.
 CSV and XML reports; JSON backups; multiple-device JSON merge and deduplication.
@@ -19,10 +20,45 @@ Uses available screen width rather than guessing an iPhone model's dimensions.
 UPDATING FROM THE PREVIOUS RECREATED ZIP
 Export a JSON backup first. Upload this folder's files to the same GitHub
 repository and path, replacing the previous files. Reopen online and reload
-once after the update finishes, then confirm Zelle and Help are visible.
-The local storage key and JSON format are unchanged; previous recreated-v5
-backups still import. Update every team member's app before using Zelle.
-The older app cannot import backups containing Zelle sales.
+once after the update finishes, then confirm V6.0, Settings > Pricing, and
+the expandable Add note section are visible.
+The local storage key is unchanged. V5 and v5.1 sales and backups are supported.
+V6 exports use schemaVersion 2 to preserve price snapshots and sale notes.
+Update every phone to v6 before sharing new backups; older apps cannot import
+v6 backups. Importing sales never changes this phone's active prices.
+
+
+PRICE PLANS AND OPTIONAL NOTES (V6)
+Settings > Pricing > Create new prices. Give the plan a name, set the single
+price, add/remove bundle offers or uncheck Offer enabled, and preview a
+quantity. Apply to new sales saves the plan on this phone until replaced.
+Finish or clear the current basket/edit before applying new prices.
+
+Prices are USD, positive amounts with up to two decimal places. Up to 10
+bundle offers are supported, with unique quantities from 2 to 999. Singles
+and enabled bundles combine automatically for the lowest total. Mixed
+products qualify together; bundle offers may repeat. No tax or fees added.
+For example: $4 each, 3 for $10, 5 for $15 gives 6 for $19 and 8 for $25.
+The checkout shows the active plan and exact calculation.
+
+Every new sale saves a copy of its price plan. Earlier sales are never
+repriced when a plan changes. Editing quantities recalculates the total
+using that sale's original prices. V5/v5.1 sales without a price snapshot
+retain the original $4 each / 3 for $10 structure, including when edited.
+Voids and merges preserve the saved prices.
+
+Each phone's active plan is independent. Pause sales for a mid-event change,
+manually set the same prices on each phone, compare the checkout price
+labels, and resume together. There is no price-plan export/import or sync.
+The existing sales JSON export includes per-sale price snapshots for merging.
+
+On New sale, expand Add note (optional) to reveal the note box. Notes support
+1,000 characters and can be edited or cleared through History > Edit. Notes
+are preserved in History, CSV, XML, JSON backups, and merges. Clear/Cancel and
+a successful save clear the note for the next sale; failed saves retain it.
+
+CSV adds the plan name, plan ID, single price, bundle definitions and note.
+XML includes structured pricing and a note. JSON preserves exact snapshots.
 
 PRODUCTS
 1. Orange Butter Cake
@@ -77,7 +113,8 @@ The collecting device keeps its own staff/settings. Summary includes all
 imported records. JSON is for backups/merge; CSV and XML are reports only.
 CSV uses one row per nonzero product line. The sale total is repeated on each
 line: do NOT sum that column without grouping by Sale ID. VOID rows are marked.
-This recreation uses its own format: night-market-offline, schemaVersion 1.
+This recreation uses format night-market-offline. V6 exports schemaVersion 2
+and accepts the recreated v5/v5.1 schemaVersion 1 backups too.
 Import compatibility with unknown JSON from the original app is not verified.
 
 DATA SAFETY
@@ -88,7 +125,9 @@ access to records. Never upload sales backup files to the public repository.
 Opening this new app does not automatically recover any older app's storage.
 
 VALIDATION
-Automated checks cover prices, edits, voids, duplicate merges, conflict order,
+Automated checks include 497 independent bundle-price comparisons, app events
+with in-memory storage, legacy migration, saved price snapshots, notes and
+failed-save recovery. Checks also cover edits, voids, duplicate merges, conflict order,
 summaries, backup validation, exports, JavaScript syntax, PWA assets and a
 simulated offline service-worker response. ZIP integrity is checked separately.
 GitHub publication and physical iPhone installation are not performed here.

@@ -1,0 +1,32 @@
+/* Readable, width-based layout for small and large iPhone screens. */
+:root{font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:anywhere}
+header{padding-top:max(24px,env(safe-area-inset-top))}
+header small{font-size:.8rem;letter-spacing:.08em}
+header p{font-size:1rem}
+main{padding:16px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0}
+nav button{font-size:1rem;padding:12px 6px}
+button{min-height:48px;line-height:1.35;touch-action:manipulation}
+input,select{font-size:1rem;min-height:50px;min-width:0}
+h1{line-height:1.2}h2,h3{line-height:1.4}p{line-height:1.6}
+.products{grid-template-columns:minmax(0,1fr)}
+.product{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px;min-width:0}
+.product h3{font-size:1.05rem;min-height:0;margin:0;line-height:1.45}
+.counter{gap:6px}
+.counter input{font-size:1.1rem;width:56px;appearance:textfield}
+.counter input::-webkit-inner-spin-button{appearance:none}
+.counter button{font-size:1.3rem;padding:8px;min-width:48px;min-height:50px}
+.checkout>p{flex-wrap:wrap;gap:8px}
+.actions{gap:10px}.actions button{flex:1 1 140px}.actions .primary{flex-grow:2}
+.record small{font-size:.85rem}.muted,footer{color:#496359}
+.void{opacity:1;border-left:5px solid #a33131}
+#stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-width:0}
+.line{padding:12px 0}.line strong{white-space:nowrap}
+.file input{max-width:100%;font-size:1rem}
+footer{padding-bottom:max(25px,env(safe-area-inset-bottom))}
+.help-card{background:white;border:1px solid #c8d9cf;border-radius:14px;padding:18px;margin:16px 0}
+.help-card h3{margin-top:0}.help-card ol{padding-left:1.4em;margin-bottom:0}
+.help-card li{padding-left:4px;margin-bottom:18px}.help-card li:last-child{margin-bottom:0}
+@media(min-width:600px){nav{grid-template-columns:repeat(5,minmax(0,1fr))}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product{display:block}.product h3{min-height:3em;margin-bottom:14px}.counter{justify-content:space-between}.counter input{flex:1;max-width:110px}}
+@media(max-width:359px){main{padding-left:12px;padding-right:12px}.product{display:block}.product h3{margin-bottom:12px}.counter{justify-content:space-between}.counter input{flex:1;max-width:110px}#stats{grid-template-columns:minmax(0,1fr)}}

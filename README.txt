@@ -7,10 +7,22 @@ not a byte-for-byte recovery. No existing sales data is included.
 
 FEATURES
 English UI; 8 products; USD $4 each / any mixed group of 3 for $10.
-Cash / Venmo / Other; device-local automatic saves; staff names.
+Cash / Venmo / Zelle / Other; device-local automatic saves; staff names.
 Edit any active sale; void any active sale; product/payment summaries.
 CSV and XML reports; JSON backups; multiple-device JSON merge and deduplication.
 No external libraries, fonts, analytics, account, or sales upload.
+Help tab: after-event instructions for each member and the team collector.
+Responsive phone layout: 18px base text, large controls, readable product rows,
+wrapping navigation and safe-area spacing. Browser text zoom remains enabled.
+Uses available screen width rather than guessing an iPhone model's dimensions.
+
+UPDATING FROM THE PREVIOUS RECREATED ZIP
+Export a JSON backup first. Upload this folder's files to the same GitHub
+repository and path, replacing the previous files. Reopen online and reload
+once after the update finishes, then confirm Zelle and Help are visible.
+The local storage key and JSON format are unchanged; previous recreated-v5
+backups still import. Update every team member's app before using Zelle.
+The older app cannot import backups containing Zelle sales.
 
 PRODUCTS
 1. Orange Butter Cake

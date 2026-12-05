@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 const PRODUCTS=['Orange Butter Cake','Classic Chocolate Cake','Pear & Caramel Tart','Caramel Pudding','Maple Pudding','Butter Sablé','Tea Sablé','Sponge Cake'];
-const PAYMENTS=['Cash','Venmo','Other'];
+const PAYMENTS=['Cash','Venmo','Zelle','Other'];
 const uid=()=>globalThis.crypto.randomUUID();
 function total(q){if(!Number.isSafeInteger(q)||q<0||q>8000)throw Error('Invalid quantity');return Math.floor(q/3)*1000+(q%3)*400;}
 function validate(r){
